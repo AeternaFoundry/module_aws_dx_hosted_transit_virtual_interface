@@ -11,6 +11,7 @@ resource "aws_dx_hosted_transit_virtual_interface" "dx_hosted_transit_virtual_in
   bgp_auth_key     = each.value.bgp_auth_key
   customer_address = each.value.customer_address
   mtu              = each.value.mtu
+  rate_limit       = each.value.rate_limit
   region           = each.value.region
 }
 

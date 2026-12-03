@@ -13,6 +13,7 @@ Optional:
     - bgp_auth_key
     - customer_address
     - mtu
+    - rate_limit
     - region
 EOT
 
@@ -27,6 +28,7 @@ EOT
     bgp_auth_key     = optional(string)
     customer_address = optional(string)
     mtu              = optional(number)
+    rate_limit       = optional(string)
     region           = optional(string)
   }))
   validation {
