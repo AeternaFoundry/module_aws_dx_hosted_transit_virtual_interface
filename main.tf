@@ -13,5 +13,13 @@ resource "aws_dx_hosted_transit_virtual_interface" "dx_hosted_transit_virtual_in
   mtu              = each.value.mtu
   rate_limit       = each.value.rate_limit
   region           = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 

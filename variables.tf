@@ -15,6 +15,9 @@ Optional:
     - mtu
     - rate_limit
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -30,6 +33,10 @@ EOT
     mtu              = optional(number)
     rate_limit       = optional(string)
     region           = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
